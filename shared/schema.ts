@@ -36,3 +36,16 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).omit({
 
 export type InsertChatMessage = z.infer<typeof insertChatMessageSchema>;
 export type ChatMessage = typeof chatMessages.$inferSelect;
+
+// Chat request validation schema
+export const chatRequestSchema = z.object({
+  sessionId: z.string().min(1, "Session ID is required"),
+  messages: z.array(
+    z.object({
+      role: z.enum(["user", "assistant"]),
+      content: z.string().min(1, "Message content is required"),
+    })
+  ).min(1, "At least one message is required"),
+});
+
+export type ChatRequest = z.infer<typeof chatRequestSchema>;

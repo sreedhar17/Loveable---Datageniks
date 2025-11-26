@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactSubmissionSchema, insertChatMessageSchema } from "@shared/schema";
+import { insertContactSubmissionSchema, chatRequestSchema } from "@shared/schema";
 import { getChatResponse } from "./openai";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -35,31 +35,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Chat with AI assistant
   app.post("/api/chat", async (req, res) => {
     try {
-      const { sessionId, messages } = req.body;
-
-      if (!sessionId || typeof sessionId !== "string") {
-        return res.status(400).json({ 
-          success: false, 
-          error: "Valid session ID is required" 
-        });
-      }
-
-      if (!Array.isArray(messages) || messages.length === 0) {
-        return res.status(400).json({ 
-          success: false, 
-          error: "Messages array is required" 
-        });
-      }
-
-      // Validate message structure
-      for (const msg of messages) {
-        if (!msg.role || !msg.content || !["user", "assistant"].includes(msg.role)) {
-          return res.status(400).json({
-            success: false,
-            error: "Invalid message format"
-          });
-        }
-      }
+      // Validate request with Zod schema
+      const { sessionId, messages } = chatRequestSchema.parse(req.body);
 
       // Get AI response
       const aiResponse = await getChatResponse(messages);
