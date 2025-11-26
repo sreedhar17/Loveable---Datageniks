@@ -1,0 +1,42 @@
+## Instructions 
+1. Analyze the current landing page based on the attached screenshot and note its shortcomings (design, layout, UX, branding, clarity). 
+2. Redesign the entire webpage from scratch using brand logo colors, avoiding the “WordPress theme” look and moving toward a clean, modern, conversion-friendly UI. 
+3. Create a section-based layout including: 
+o Hero section 
+o Services overview 
+o Service cards (Web, Mobile, E-commerce, Cloud, AI/Data, PLM) 
+o Why Choose Us / Value Proposition 
+o Workflow or Process 
+o Testimonials 
+o Portfolio / Case Studies 
+o Contact CTA 
+o Footer 
+4. Platform design: 
+o Generate clean, modular, production-ready HTML/CSS (Tailwind recommended) and JS. 
+o Ensure compatibility with Hostinger hosting. 
+o Create a design system and reusable components such as buttons, cards, navbars, forms, and footers. 
+o Provide mobile and desktop frames. 
+5. Build an AI Customer Support Assistant (behavioral design): 
+o Answers only questions related to the services listed. 
+o If a question is outside scope or unclear, respond with: 
+“I’m not fully sure about that. Please use contact form and ask them if it can redirect them to contact us page for accurate assistance.” 
+o Maintain a human-like, friendly, professional tone. 
+6. Optimize the redesign for conversions: 
+o Add clear CTAs, trust markers, and visually distinct sections. 
+o Improve typography, spacing, and hierarchy. 
+7. Optimize the redesign for performance: 
+o Use lightweight components. 
+o Remove anything resembling WordPress/Shiptar template elements. 
+8. Deliver the final output as clean code or polished layouts (Figma AI), ready to replace the current WordPress setup. 
+## Notes 
+• Tone: Professional, trustworthy, modern, and slightly conversational—appropriate for a tech consultancy. 
+• Design Style: Clean, structured, enterprise-ready with consistent color usage from the company logo. 
+• Avoid: 
+o WordPress-style blocky layouts. 
+o Unnecessary plugins, heavy animations, or theme remnants. 
+o Overly generic corporate templates. 
+o Guessing or making unsupported statements in the AI assistant’s responses. 
+• AI Assistant Rule: Must ALWAYS redirect unclear queries to use contact form and redirect them to contact us page —no assumptions or fabricated information. 
+• Accessibility: Ensure good contrast, readable fonts, semantic layout structure. 
+• SEO: Use clear headings, service keywords, structured content for search engines. 
+• Mobile-first: Designs should look excellent on mobile before scaling up. 
